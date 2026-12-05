@@ -39,6 +39,17 @@ def main():
     parser.add_argument(
         "--skip-gen", action="store_true", help="не генерировать данные, даже если файла нет"
     )
+    parser.add_argument(
+        "--sample",
+        type=int,
+        default=None,
+        help="обучить на выборке указанного объёма строк (быстрее полного объёма)",
+    )
+    parser.add_argument(
+        "--no-cv",
+        action="store_true",
+        help="обучить градиентный бустинг без кросс-валидации (значительно быстрее)",
+    )
     args = parser.parse_args()
 
     t0 = time.time()
@@ -83,7 +94,7 @@ def main():
         df_parquet.cache()
         df_parquet.count()
 
-        metrics = train_and_evaluate(df_parquet)
+        metrics = train_and_evaluate(df_parquet, sample_rows=args.sample, use_cv=not args.no_cv)
         print(f"Лучшая модель: {metrics['best_model']}")
 
         # 4. Графики факт/прогноз строю по сохранённым примерам предсказаний

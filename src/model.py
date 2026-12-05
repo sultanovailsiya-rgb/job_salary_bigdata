@@ -85,37 +85,50 @@ def train_linear(train, test, evaluator_rmse) -> dict:
     return metrics
 
 
-def train_gbt_with_cv(train, test, evaluator_rmse) -> tuple:
-    """Градиентный бустинг с кросс-валидацией — финальная модель.
+def train_gbt(train, test, evaluator_rmse, use_cv: bool = True) -> tuple:
+    """Градиентный бустинг — финальная модель.
 
-    Возвращаю метрики, лучшие параметры и время обучения.
+    С use_cv=True подбираю параметры кросс-валидацией (3 фолда), это дольше.
+    С use_cv=False обучаю сразу с параметрами из config — в разы быстрее,
+    полезно при запуске на полном объёме данных.
+
+    Возвращаю метрики, параметры и саму модель.
     """
     gbt = GBTRegressor(featuresCol="features", labelCol=TARGET_COL, seed=SEED)
 
-    grid = (
-        ParamGridBuilder()
-        .addGrid(gbt.maxDepth, [MAX_DEPTH])
-        .addGrid(gbt.maxIter, [N_ESTIMATORS])
-        .addGrid(gbt.stepSize, [LEARNING_RATE])
-        .build()
-    )
+    if not use_cv:
+        gbt = gbt.setMaxIter(N_ESTIMATORS).setMaxDepth(MAX_DEPTH).setStepSize(LEARNING_RATE)
+        t0 = time.time()
+        best = gbt.fit(train)
+        fit_sec = round(time.time() - t0, 2)
+        metrics = regression_metrics(best.transform(test), evaluator_rmse)
+        metrics["fit_sec"] = fit_sec
+    else:
+        grid = (
+            ParamGridBuilder()
+            .addGrid(gbt.maxDepth, [MAX_DEPTH])
+            .addGrid(gbt.maxIter, [N_ESTIMATORS])
+            .addGrid(gbt.stepSize, [LEARNING_RATE])
+            .build()
+        )
 
-    cv = CrossValidator(
-        estimator=gbt,
-        estimatorParamMaps=grid,
-        evaluator=evaluator_rmse,
-        numFolds=CV_FOLDS,
-        seed=SEED,
-        parallelism=2,
-    )
+        cv = CrossValidator(
+            estimator=gbt,
+            estimatorParamMaps=grid,
+            evaluator=evaluator_rmse,
+            numFolds=CV_FOLDS,
+            seed=SEED,
+            parallelism=2,
+        )
 
-    t0 = time.time()
-    cv_model = cv.fit(train)
-    fit_sec = round(time.time() - t0, 2)
+        t0 = time.time()
+        cv_model = cv.fit(train)
+        fit_sec = round(time.time() - t0, 2)
 
-    best = cv_model.bestModel
-    metrics = regression_metrics(cv_model.transform(test), evaluator_rmse)
-    metrics["fit_sec"] = fit_sec
+        best = cv_model.bestModel
+        metrics = regression_metrics(cv_model.transform(test), evaluator_rmse)
+        metrics["fit_sec"] = fit_sec
+
     params = {
         "maxIter (число деревьев)": int(best.getMaxIter()),
         "maxDepth (глубина дерева)": int(best.getMaxDepth()),
@@ -152,9 +165,23 @@ def extract_feature_importance(model, df) -> dict:
     return {k: round(v / total, 4) for k, v in sorted(agg.items(), key=lambda kv: -kv[1])}
 
 
-def train_and_evaluate(df_raw) -> dict:
-    """Полный цикл: признаки -> разбиение -> три модели -> метрики -> сохранение."""
+def train_and_evaluate(df_raw, sample_rows: int | None = None, use_cv: bool = True) -> dict:
+    """Полный цикл: признаки -> разбиение -> три модели -> метрики -> сохранение.
+
+    sample_rows — необязательное ограничение объёма данных для обучения:
+    беру детерминированную выборку из датасета, чтобы ускорить запуск на
+    полном объёме (сэмплирование описывается в отчёте).
+    """
     t_total = time.time()
+
+    if sample_rows:
+        total = df_raw.count()
+        fraction = min(1.0, sample_rows / total)
+        df_raw = df_raw.sample(withReplacement=False, fraction=fraction, seed=SEED)
+        # после сэмплирования данных в партициях мало, а накладные расходы
+        # на каждую задачу остаются — укрупняю партиции, иначе обучение
+        # тратит время на запуск тысяч мелких задач
+        df_raw = df_raw.coalesce(8)
 
     df = prepare_dataset(df_raw)
     train, test = split_data(df)
@@ -171,7 +198,7 @@ def train_and_evaluate(df_raw) -> dict:
     result["models"]["Baseline (медиана)"] = train_baseline(train, test, evaluator_rmse)
     result["models"]["LinearRegression"] = train_linear(train, test, evaluator_rmse)
 
-    gbt_metrics, gbt_params, best_model = train_gbt_with_cv(train, test, evaluator_rmse)
+    gbt_metrics, gbt_params, best_model = train_gbt(train, test, evaluator_rmse, use_cv=use_cv)
     result["models"]["GBTRegressor (финальная)"] = {**gbt_metrics, "params": gbt_params}
     result["best_model"] = "GBTRegressor (финальная)"
 

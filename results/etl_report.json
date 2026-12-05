@@ -2,19 +2,19 @@
   "stages": {
     "read": {
       "rows": 70000000,
-      "sec": 7.31
+      "sec": 6.8
     },
     "clean_and_cache": {
       "rows": 69280835,
-      "sec": 76.32
+      "sec": 47.45
     },
     "dag": {
-      "path": "D:\\hermes\\projects\\homework\\job_salary_bigdata\\results\\spark_dag.txt",
-      "sec": 0.02
+      "path": "C:\\Users\\G\\Desktop\\ильсия\\0512\\job_salary_bigdata\\results\\spark_dag.txt",
+      "sec": 0.01
     },
     "write_parquet": {
-      "out_dir": "D:\\hermes\\projects\\homework\\job_salary_bigdata\\data\\jobs_parquet",
-      "sec": 60.96,
+      "out_dir": "C:\\Users\\G\\Desktop\\ильсия\\0512\\job_salary_bigdata\\data\\jobs_parquet",
+      "sec": 34.75,
       "partition_cols": [
         "location",
         "education_level"
@@ -25,6 +25,6 @@
   },
   "rows_removed": 719165,
   "out_files": 1900,
-  "out_bytes": 623524867,
-  "total_sec": 144.66
+  "out_bytes": 623520424,
+  "total_sec": 89.15
 }

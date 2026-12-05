@@ -28,8 +28,13 @@ from src.config import (
 )
 
 
-def load_raw(path=RAW_CSV) -> pd.DataFrame:
-    """Загружаю исходный датасет и проверяю, что все ожидаемые колонки на месте."""
+def load_raw(path=None) -> pd.DataFrame:
+    """Загружаю исходный датасет и проверяю, что все ожидаемые колонки на месте.
+
+    Если путь не передан, беру его из конфигурации — так тесты могут
+    подставить свой маленький файл.
+    """
+    path = RAW_CSV if path is None else path
     df = pd.read_csv(path)
     expected = set(NUMERIC_COLS + [TARGET_COL])
     missing = expected - set(df.columns)
@@ -68,13 +73,14 @@ def generate_big_csv(
     out_path=BIG_DATA_CSV,
     chunk_rows: int = GEN_CHUNK_ROWS,
     seed: int = SEED,
+    raw_path=None,
 ) -> dict:
     """Генерирую расширенный датасет и пишу его в CSV по чанкам.
 
     Возвращаю словарь с фактами о генерации: сколько строк записано,
     сколько чанков, seed и размер файла в байтах.
     """
-    base = load_raw()
+    base = load_raw(raw_path)
     rng = np.random.default_rng(seed)
 
     written = 0
@@ -98,7 +104,7 @@ def generate_big_csv(
     return stats
 
 
-def raw_stats(path=RAW_CSV) -> dict:
+def raw_stats(path=None) -> dict:
     """Считаю базовую статистику исходного датасета для отчёта."""
     df = load_raw(path)
     return {

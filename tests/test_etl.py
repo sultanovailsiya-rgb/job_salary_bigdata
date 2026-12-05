@@ -10,11 +10,13 @@ from src.etl_spark import clean, define_schema, etl_pipeline, read_raw, save_dag
 
 @pytest.fixture(scope="module")
 def spark():
+    from src.etl_spark import _hadoop_native_options
+
     session = (
         SparkSession.builder.appName("tests")
         .master("local[2]")
         .config("spark.sql.shuffle.partitions", "2")
-        .config("spark.driver.extraJavaOptions", "-Djava.library.path=D:/hermes/tools/hadoop/bin")
+        .config("spark.driver.extraJavaOptions", _hadoop_native_options())
         .getOrCreate()
     )
     session.sparkContext.setLogLevel("ERROR")
@@ -23,11 +25,11 @@ def spark():
 
 
 @pytest.fixture(scope="module")
-def small_csv(tmp_path_factory, spark):
+def small_csv(tmp_path_factory, raw_csv):
     from src.data_gen import generate_big_csv
 
     path = tmp_path_factory.mktemp("data") / "small.csv"
-    generate_big_csv(target_rows=5000, out_path=path, chunk_rows=5000, seed=42)
+    generate_big_csv(target_rows=5000, out_path=path, chunk_rows=5000, seed=42, raw_path=raw_csv)
     return path
 
 

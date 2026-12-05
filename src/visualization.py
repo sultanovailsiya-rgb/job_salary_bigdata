@@ -8,9 +8,9 @@ feature_importance.json, resources.json), поэтому их можно пер�
 import json
 from pathlib import Path
 
-from src.config import PLOTS_DIR, RESULTS_DIR
-
 import matplotlib
+
+from src.config import PLOTS_DIR, RESULTS_DIR
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402

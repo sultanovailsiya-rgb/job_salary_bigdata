@@ -14,11 +14,13 @@ Analyst,2,Bachelor,4,Media,S,DE,No,0,60000.0
 def spark():
     from pyspark.sql import SparkSession
 
+    from src.etl_spark import _hadoop_native_options
+
     session = (
         SparkSession.builder.appName("tests-features")
         .master("local[2]")
         .config("spark.sql.shuffle.partitions", "2")
-        .config("spark.driver.extraJavaOptions", "-Djava.library.path=D:/hermes/tools/hadoop/bin")
+        .config("spark.driver.extraJavaOptions", _hadoop_native_options())
         .getOrCreate()
     )
     session.sparkContext.setLogLevel("ERROR")

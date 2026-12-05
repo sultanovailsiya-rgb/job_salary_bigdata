@@ -185,8 +185,16 @@ def train_and_evaluate(df_raw, sample_rows: int | None = None, use_cv: bool = Tr
 
     df = prepare_dataset(df_raw)
     train, test = split_data(df)
-    train.cache()
-    test.cache()
+
+    # Кеширование с выгрузкой на диск вместо cache(): на полном объёме
+    # (69 млн строк) обе выборки целиком в память JVM не помещаются, из-за чего
+    # обучение падало с OutOfMemoryError. MEMORY_AND_DISK держит в памяти сколько
+    # влезает, остальное выгружает во временные файлы — работает медленнее,
+    # но устойчиво на любой машине.
+    from pyspark import StorageLevel
+
+    train.persist(StorageLevel.MEMORY_AND_DISK)
+    test.persist(StorageLevel.MEMORY_AND_DISK)
     train.count()
     test.count()
 

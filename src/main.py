@@ -91,8 +91,6 @@ def main():
         # 3. Обучение
         print("Обучаю модели...")
         df_parquet = spark.read.parquet(str(RAW_CSV.parent / "jobs_parquet"))
-        df_parquet.cache()
-        df_parquet.count()
 
         metrics = train_and_evaluate(df_parquet, sample_rows=args.sample, use_cv=not args.no_cv)
         print(f"Лучшая модель: {metrics['best_model']}")

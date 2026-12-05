@@ -172,7 +172,11 @@ def etl_pipeline(spark: SparkSession, raw_path, out_dir, report_path=None) -> di
     t1 = time.time()
     df_clean = clean(df_raw)
     df_clean = df_clean.select(*FEATURE_COLS, TARGET_COL)
-    df_clean.cache()
+    # кеширование с выгрузкой на диск: полный датасет (69 млн строк) не всегда
+    # помещается в память JVM целиком, MEMORY_AND_DISK работает устойчивее
+    from pyspark import StorageLevel
+
+    df_clean.persist(StorageLevel.MEMORY_AND_DISK)
     rows_clean = df_clean.count()  # действие: кэш заполняется здесь
     report["stages"]["clean_and_cache"] = {"rows": rows_clean, "sec": round(time.time() - t1, 2)}
     report["rows_removed"] = rows_raw - rows_clean

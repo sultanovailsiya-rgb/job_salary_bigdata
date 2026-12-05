@@ -1,0 +1,30 @@
+{
+  "stages": {
+    "read": {
+      "rows": 70000000,
+      "sec": 8.27
+    },
+    "clean_and_cache": {
+      "rows": 69280835,
+      "sec": 79.58
+    },
+    "dag": {
+      "path": "D:\\hermes\\projects\\homework\\job_salary_bigdata\\results\\spark_dag.txt",
+      "sec": 0.02
+    },
+    "write_parquet": {
+      "out_dir": "D:\\hermes\\projects\\homework\\job_salary_bigdata\\data\\jobs_parquet",
+      "sec": 56.73,
+      "partition_cols": [
+        "location",
+        "education_level"
+      ],
+      "compression": "snappy",
+      "format": "parquet"
+    }
+  },
+  "rows_removed": 719165,
+  "out_files": 1900,
+  "out_bytes": 623522338,
+  "total_sec": 144.64
+}

@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout кода
+        uses: actions/checkout@v4
+
+      - name: Установка Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Установка Java 17 (нужна для PySpark)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Установка зависимостей
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pytest flake8 black isort
+
+      - name: Проверка стиля (black --check)
+        run: black --check src tests
+
+      - name: Проверка импортов (isort --check)
+        run: isort --check-only src tests
+
+      - name: Линтер (flake8)
+        run: flake8 src tests
+
+      - name: Тесты (pytest)
+        run: pytest tests -v --tb=short
+        env:
+          SPARK_LOCAL_IP: 127.0.0.1

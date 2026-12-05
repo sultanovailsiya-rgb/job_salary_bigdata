@@ -1,0 +1,717 @@
+[
+  {
+    "t": 0.0,
+    "cpu_percent": 0.0,
+    "mem_mb": 126.8
+  },
+  {
+    "t": 1.01,
+    "cpu_percent": 23.1,
+    "mem_mb": 127.6
+  },
+  {
+    "t": 2.02,
+    "cpu_percent": 29.1,
+    "mem_mb": 127.6
+  },
+  {
+    "t": 3.02,
+    "cpu_percent": 21.3,
+    "mem_mb": 127.9
+  },
+  {
+    "t": 4.03,
+    "cpu_percent": 25.3,
+    "mem_mb": 127.9
+  },
+  {
+    "t": 5.05,
+    "cpu_percent": 23.4,
+    "mem_mb": 128.8
+  },
+  {
+    "t": 6.05,
+    "cpu_percent": 19.6,
+    "mem_mb": 128.8
+  },
+  {
+    "t": 7.06,
+    "cpu_percent": 18.4,
+    "mem_mb": 128.9
+  },
+  {
+    "t": 8.06,
+    "cpu_percent": 16.0,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 9.06,
+    "cpu_percent": 31.8,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 10.08,
+    "cpu_percent": 92.2,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 11.09,
+    "cpu_percent": 92.0,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 12.11,
+    "cpu_percent": 96.8,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 13.15,
+    "cpu_percent": 99.8,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 14.18,
+    "cpu_percent": 83.2,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 15.21,
+    "cpu_percent": 69.7,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 16.25,
+    "cpu_percent": 100.0,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 17.25,
+    "cpu_percent": 96.9,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 18.33,
+    "cpu_percent": 100.0,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 19.49,
+    "cpu_percent": 100.0,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 20.63,
+    "cpu_percent": 98.5,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 21.77,
+    "cpu_percent": 99.8,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 22.83,
+    "cpu_percent": 100.0,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 23.94,
+    "cpu_percent": 98.7,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 25.07,
+    "cpu_percent": 98.6,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 26.09,
+    "cpu_percent": 100.0,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 27.11,
+    "cpu_percent": 99.9,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 28.19,
+    "cpu_percent": 100.0,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 29.32,
+    "cpu_percent": 100.0,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 30.42,
+    "cpu_percent": 99.3,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 31.46,
+    "cpu_percent": 99.9,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 32.55,
+    "cpu_percent": 98.9,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 33.64,
+    "cpu_percent": 99.3,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 34.83,
+    "cpu_percent": 97.5,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 35.84,
+    "cpu_percent": 59.7,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 36.86,
+    "cpu_percent": 29.1,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 37.87,
+    "cpu_percent": 35.8,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 38.89,
+    "cpu_percent": 77.5,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 40.01,
+    "cpu_percent": 99.9,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 41.07,
+    "cpu_percent": 99.8,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 42.09,
+    "cpu_percent": 99.7,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 43.19,
+    "cpu_percent": 100.0,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 44.31,
+    "cpu_percent": 99.2,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 45.41,
+    "cpu_percent": 99.9,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 46.46,
+    "cpu_percent": 100.0,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 47.56,
+    "cpu_percent": 100.0,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 48.69,
+    "cpu_percent": 99.9,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 49.82,
+    "cpu_percent": 99.1,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 50.87,
+    "cpu_percent": 99.9,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 51.94,
+    "cpu_percent": 98.6,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 53.06,
+    "cpu_percent": 99.2,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 54.21,
+    "cpu_percent": 99.4,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 55.34,
+    "cpu_percent": 99.8,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 56.36,
+    "cpu_percent": 94.3,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 57.49,
+    "cpu_percent": 99.0,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 58.58,
+    "cpu_percent": 99.6,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 59.62,
+    "cpu_percent": 98.5,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 60.71,
+    "cpu_percent": 99.6,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 61.72,
+    "cpu_percent": 98.9,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 62.74,
+    "cpu_percent": 99.9,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 63.76,
+    "cpu_percent": 96.8,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 64.79,
+    "cpu_percent": 99.8,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 65.92,
+    "cpu_percent": 99.9,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 66.98,
+    "cpu_percent": 99.0,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 68.02,
+    "cpu_percent": 98.6,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 69.09,
+    "cpu_percent": 99.9,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 70.11,
+    "cpu_percent": 99.6,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 71.15,
+    "cpu_percent": 99.6,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 72.24,
+    "cpu_percent": 98.5,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 73.26,
+    "cpu_percent": 97.9,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 74.35,
+    "cpu_percent": 99.1,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 75.36,
+    "cpu_percent": 98.1,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 76.37,
+    "cpu_percent": 100.0,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 77.43,
+    "cpu_percent": 100.0,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 78.5,
+    "cpu_percent": 99.4,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 79.57,
+    "cpu_percent": 98.4,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 80.6,
+    "cpu_percent": 99.0,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 81.63,
+    "cpu_percent": 98.1,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 82.64,
+    "cpu_percent": 99.4,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 83.68,
+    "cpu_percent": 96.4,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 84.75,
+    "cpu_percent": 100.0,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 85.81,
+    "cpu_percent": 97.9,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 86.84,
+    "cpu_percent": 87.8,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 87.85,
+    "cpu_percent": 31.4,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 88.87,
+    "cpu_percent": 27.0,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 89.88,
+    "cpu_percent": 24.9,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 90.89,
+    "cpu_percent": 24.2,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 91.91,
+    "cpu_percent": 31.5,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 92.92,
+    "cpu_percent": 36.3,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 93.93,
+    "cpu_percent": 49.8,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 94.96,
+    "cpu_percent": 76.8,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 96.07,
+    "cpu_percent": 49.1,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 97.09,
+    "cpu_percent": 93.1,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 98.17,
+    "cpu_percent": 99.7,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 99.28,
+    "cpu_percent": 99.5,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 100.32,
+    "cpu_percent": 92.7,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 101.32,
+    "cpu_percent": 82.4,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 102.35,
+    "cpu_percent": 96.3,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 103.39,
+    "cpu_percent": 99.8,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 104.52,
+    "cpu_percent": 99.2,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 105.64,
+    "cpu_percent": 100.0,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 106.66,
+    "cpu_percent": 99.8,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 107.87,
+    "cpu_percent": 99.9,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 108.9,
+    "cpu_percent": 100.0,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 109.95,
+    "cpu_percent": 78.8,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 110.97,
+    "cpu_percent": 18.5,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 111.98,
+    "cpu_percent": 13.0,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 112.99,
+    "cpu_percent": 16.5,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 114.0,
+    "cpu_percent": 25.4,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 115.02,
+    "cpu_percent": 80.4,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 116.03,
+    "cpu_percent": 97.1,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 117.29,
+    "cpu_percent": 100.0,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 118.44,
+    "cpu_percent": 100.0,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 119.46,
+    "cpu_percent": 99.8,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 120.53,
+    "cpu_percent": 99.9,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 121.54,
+    "cpu_percent": 100.0,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 122.84,
+    "cpu_percent": 100.0,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 124.05,
+    "cpu_percent": 100.0,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 125.06,
+    "cpu_percent": 46.8,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 126.08,
+    "cpu_percent": 72.9,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 127.09,
+    "cpu_percent": 50.5,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 128.09,
+    "cpu_percent": 9.1,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 129.1,
+    "cpu_percent": 9.1,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 130.11,
+    "cpu_percent": 38.5,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 131.12,
+    "cpu_percent": 89.6,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 132.16,
+    "cpu_percent": 97.8,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 133.35,
+    "cpu_percent": 82.8,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 134.41,
+    "cpu_percent": 100.0,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 135.5,
+    "cpu_percent": 98.9,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 136.59,
+    "cpu_percent": 99.0,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 137.71,
+    "cpu_percent": 99.9,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 138.77,
+    "cpu_percent": 96.9,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 139.84,
+    "cpu_percent": 94.7,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 140.84,
+    "cpu_percent": 50.5,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 141.84,
+    "cpu_percent": 24.6,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 142.85,
+    "cpu_percent": 28.2,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 143.85,
+    "cpu_percent": 20.0,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 144.86,
+    "cpu_percent": 9.1,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 145.87,
+    "cpu_percent": 7.1,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 146.88,
+    "cpu_percent": 12.3,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 147.89,
+    "cpu_percent": 10.5,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 148.89,
+    "cpu_percent": 26.8,
+    "mem_mb": 129.4
+  },
+  {
+    "t": 149.9,
+    "cpu_percent": 24.6,
+    "mem_mb": 129.4
+  }
+]

@@ -1,0 +1,44 @@
+# Данные (большие файлы не хранятся в git)
+data/*
+!data/README.md
+
+# Модели (артефакты обучения пересоздаются)
+models/
+
+# Кэши и артефакты вычислений
+mlruns/
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Ноутбуки (контрольные точки)
+.ipynb_checkpoints/
+
+# Секреты и локальные настройки
+.env
+*.token
+credentials.json
+.yandex-cloud/
+
+# IDE и ОС
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Логи
+*.log
+logs/
+
+# Временные файлы Spark
+spark-tmp/

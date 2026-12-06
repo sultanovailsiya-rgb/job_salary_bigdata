@@ -84,13 +84,13 @@ HR-аналитики и компенсационные менеджеры пр�
 
 ```mermaid
 flowchart LR
-    A[Kaggle CSV<br/>250 тыс. строк] --> B[Генератор данных<br/>бутстрап + шум<br/>70 млн строк]
-    B --> C[data/ (хранилище объектов)<br/>raw/jobs_big.csv ~5 ГБ]
-    C --> D[Apache Spark<br/>очистка, схема,<br/>кэш, DAG]
-    D --> E[data/ (хранилище объектов)<br/>Parquet + snappy<br/>партиции location,<br/>education_level]
-    E --> F[Feature engineering<br/>Spark ML Pipeline]
-    F --> G[Обучение моделей<br/>GBT / Linear / baseline]
-    G --> H[Метрики, MLflow,<br/>графики, дашборд]
+    A["Kaggle CSV<br/>250 тыс. строк"] --> B["Генератор данных<br/>бутстрап + шум<br/>70 млн строк"]
+    B --> C["data/ (хранилище объектов)<br/>raw/jobs_big.csv ~5 ГБ"]
+    C --> D["Apache Spark<br/>очистка, схема,<br/>кэш, DAG"]
+    D --> E["data/ (хранилище объектов)<br/>Parquet + snappy<br/>партиции location,<br/>education_level"]
+    E --> F["Feature engineering<br/>Spark ML Pipeline"]
+    F --> G["Обучение моделей<br/>GBT / Linear / baseline"]
+    G --> H["Метрики, MLflow,<br/>графики, дашборд"]
 ```
 
 ![Схема архитектуры обработки данных](docs/architecture.png)
@@ -123,11 +123,11 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-    S[Источник: Kaggle CSV] -->|скачивание| R[data/: raw]
-    R -->|чтение с явной схемой| X[Spark: очистка<br/>пропуски, выбросы по q99]
-    X -->|кеширование| C[(DataFrame в памяти)]
-    C -->|CSV → Parquet, snappy,<br/>партиционирование| L[data/: processed]
-    C -->|план запроса| D[DAG: results/spark_dag.txt]
+    S["Источник: Kaggle CSV"] -->|скачивание| R["data/: raw"]
+    R -->|чтение с явной схемой| X["Spark: очистка<br/>пропуски, выбросы по q99"]
+    X -->|кеширование| C[("DataFrame в памяти")]
+    C -->|"CSV → Parquet, snappy,<br/>партиционирование"| L["data/: processed"]
+    C -->|план запроса| D["DAG: results/spark_dag.txt"]
     L -->|чтение партиций| M[Обучение моделей]
     M --> A[Артефакты: models/, results/]
 ```

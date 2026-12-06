@@ -28,16 +28,16 @@ def architecture() -> Digraph:
 
     g.node("kaggle", "Kaggle\nJob Salary Prediction Dataset\n250 тыс. строк, CSV")
     g.node("gen", "Генератор данных\nбутстрап + шум\n70 млн строк")
-    g.node("raw", "Object Storage\nraw/jobs_big.csv\n5,07 ГБ")
+    g.node("raw", "data/ (хранилище объектов)\nraw/jobs_big.csv\n5,07 ГБ")
     g.node(
         "spark",
         "Apache Spark\n(один узел: local[*])\nочистка, схема, кэш, DAG",
         fillcolor="#FCE8E6",
         color="#C44E52",
     )
-    g.node("pq", "Object Storage\nParquet + snappy\nпартиции location,\neducation_level\n624 МБ")
+    g.node("pq", "data/ (хранилище объектов)\nParquet + snappy\nпартиции location,\neducation_level\n624 МБ")
     g.node("ml", "Feature engineering\nSpark ML Pipeline")
-    g.node("train", "Обучение моделей\nGBT / Linear / baseline\nвыборка 5 млн строк")
+    g.node("train", "Обучение моделей\nGBT / Linear / baseline\n55,4 млн строк")
     g.node(
         "art",
         "Артефакты\nmodels/, results/\nметрики, графики",
@@ -71,7 +71,7 @@ def etl_pipeline() -> Digraph:
     g.attr("edge", fontname="Arial", fontsize="9", color="#8172B2")
 
     g.node("src", "Источник: Kaggle CSV", fillcolor="#EAF2FB", color="#4C72B0")
-    g.node("load", "Скачивание в Object Storage (raw)")
+    g.node("load", "Скачивание в data/ (raw)")
     g.node("read", "Spark: чтение CSV\nс явной схемой (define_schema)")
     g.node("clean", "Очистка: пропуски,\nнеположительные зарплаты,\nвыбросы по 99-му перцентилю")
     g.node("cache", "Кеширование\n(df.cache)", fillcolor="#FCE8E6", color="#C44E52")
@@ -88,7 +88,7 @@ def etl_pipeline() -> Digraph:
         fillcolor="#E8F5E9",
         color="#55A868",
     )
-    g.node("store", "Object Storage (processed)", fillcolor="#EAF2FB", color="#4C72B0")
+    g.node("store", "data/ (processed)", fillcolor="#EAF2FB", color="#4C72B0")
     g.node("train", "Обучение моделей")
     g.node("out", "Артефакты: models/, results/", fillcolor="#E8F5E9", color="#55A868")
 
